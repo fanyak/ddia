@@ -81,6 +81,7 @@ int main() {
       j++;
     }
   }
+  
   if(success == 0) {
     while (j<b_n){  // t has finished first 
       if (b[j] == t[i]) {
@@ -105,4 +106,5 @@ int main() {
   }
   printf("%d,", t[res[0]]); // this are the differences in reverse order
   printf("%d", b[res[1]]);
+  free(t);
 }
