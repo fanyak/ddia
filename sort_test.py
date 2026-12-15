@@ -37,7 +37,7 @@ def swap(a,i,j):
   a[i] = a[j]
   a[j] = tmp
 
-def quick(n: list[int], l, r)-> list[int]:  
+def quick(n: list[int], l, r)-> list[int] | None:  
   # base
   if r-l<=1:
     return # we don't care about return value because we are working on different parts of n
@@ -61,7 +61,7 @@ def pick_good_X(n: list[int], l: int, r: int) -> int:
   return sorted_samples[1]
 
 # find the first ordered k elements
-def order_statistics(n:list[int], k: int, l: int, r: int) -> list[int]:
+def order_statistics(n:list[int], k: int, l: int, r: int) -> list[int] | None:
   # base case
   if r-l <=1:
     return
@@ -83,8 +83,7 @@ def order_statistics(n:list[int], k: int, l: int, r: int) -> list[int]:
       quick(n,m,r)
     else:
       order_statistics(n,k,m, r)
-  return n[0:k] # the first k elements should be sorted.
-  
+  return n[0:k] # the first k elements should be sorted. 
   
 
 print(order_statistics(a, 5, 0, len(a)))
